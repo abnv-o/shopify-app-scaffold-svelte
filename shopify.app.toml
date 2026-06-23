@@ -1,0 +1,46 @@
+# Learn more about configuring your app at https://shopify.dev/docs/apps/build/cli-for-apps/app-configuration
+
+name = "My SvelteKit Shopify App"
+client_id = ""                         # Fill in after: shopify app create OR from Partners Dashboard
+application_url = "https://PLACEHOLDER.trycloudflare.com"   # Updated automatically by `shopify app dev`
+embedded = true
+
+[build]
+automatically_update_urls_on_dev = true
+include_config_on_deploy = true
+
+[access_scopes]
+# Learn more at https://shopify.dev/docs/api/usage/access-scopes
+scopes = "read_products,write_products"
+
+[auth]
+redirect_urls = [
+  "https://PLACEHOLDER.trycloudflare.com/auth/callback"
+]
+
+[webhooks]
+api_version = "2026-04"
+
+[[webhooks.subscriptions]]
+topics = ["app/uninstalled"]
+uri = "/webhooks/app/uninstalled"
+
+[[webhooks.subscriptions]]
+topics = ["app/scopes_update"]
+uri = "/webhooks/app/scopes_update"
+
+# Mandatory GDPR webhooks (required for all public apps)
+[[webhooks.subscriptions]]
+topics = ["customers/data_request"]
+uri = "/webhooks/customers/data_request"
+
+[[webhooks.subscriptions]]
+topics = ["customers/redact"]
+uri = "/webhooks/customers/redact"
+
+[[webhooks.subscriptions]]
+topics = ["shop/redact"]
+uri = "/webhooks/shop/redact"
+
+[pos]
+embedded = false
